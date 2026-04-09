@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VazTech | Automatización Inteligente y Flujos de Trabajo</title>
+    <meta name="description" content="VazTech - Potenciamos tu negocio con automatización inteligente usando n8n, Webhooks, el ecosistema de Meta y más.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9', // Azul eléctrico / Cian
+                        dark: '#0f172a', // Slate 900
+                        darker: '#020617', // Slate 950
+                        card: '#1e293b', // Slate 800
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-dark text-slate-300 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 bg-dark/80 backdrop-blur-md border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cpu" class="text-primary w-8 h-8"></i>
+                    <span class="text-white font-bold text-2xl tracking-tight">Vaz<span class="text-primary">Tech</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-sm font-medium hover:text-primary transition-colors">Inicio</a>
+                    <a href="#servicios" class="text-sm font-medium hover:text-primary transition-colors">Servicios</a>
+                    <a href="#nosotros" class="text-sm font-medium hover:text-primary transition-colors">Nosotros</a>
+                    <a href="#privacidad" class="text-sm font-medium hover:text-primary transition-colors">Legal</a>
+                    <a href="#contacto" class="text-sm font-medium text-primary border border-primary px-4 py-2 rounded-lg hover:bg-primary hover:text-white transition-all">Contacto</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darker border-b border-slate-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-slate-800">Inicio</a>
+                <a href="#servicios" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-slate-800">Servicios</a>
+                <a href="#nosotros" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-slate-800">Nosotros</a>
+                <a href="#privacidad" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-slate-800">Legal</a>
+                <a href="#contacto" class="block px-3 py-2 rounded-md text-base font-medium text-primary hover:bg-slate-800">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Background glow effect -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+                Potenciamos tu negocio con <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Automatización Inteligente</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10">
+                Diseñamos ecosistemas digitales utilizando <strong class="text-slate-200">n8n</strong>, conexiones vía <strong class="text-slate-200">Webhooks</strong> y el poder del ecosistema de <strong class="text-slate-200">Meta y APIs de terceros</strong>. Escala tus ventas, elimina tareas manuales y recupera tu tiempo.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contacto" class="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-blue-500 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(14,165,233,0.4)]">
+                    Iniciar Transformación
+                </a>
+                <a href="#servicios" class="px-8 py-4 bg-card text-white font-semibold rounded-lg border border-slate-700 hover:border-slate-500 hover:bg-slate-700 transition-all duration-300">
+                    Conocer más
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">Nuestras Soluciones</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Creamos arquitecturas sólidas y escalables adaptadas a los procesos únicos de tu empresa.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="group bg-card p-8 rounded-2xl border border-slate-700 hover:border-primary transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-dark rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                        <i data-lucide="share-2" class="text-primary w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Integraciones y Webhooks</h3>
+                    <p class="text-slate-400">
+                        Conectamos tu negocio con el ecosistema completo de Meta (WhatsApp, Instagram, Messenger) y aplicaciones de terceros utilizando Webhooks y APIs REST sin límites.
+                    </p>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="group bg-card p-8 rounded-2xl border border-slate-700 hover:border-primary transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-dark rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                        <i data-lucide="git-merge" class="text-primary w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Flujos con n8n</h3>
+                    <p class="text-slate-400">
+                        Conectamos tus herramientas (CRM, ERP, Google Sheets, etc.) mediante flujos de trabajo en n8n, creando automatizaciones complejas y eficientes de extremo a extremo.
+                    </p>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="group bg-card p-8 rounded-2xl border border-slate-700 hover:border-primary transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-dark rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                        <i data-lucide="lightbulb" class="text-primary w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Consultoría Estratégica</h3>
+                    <p class="text-slate-400">
+                        Analizamos la estructura de tu negocio para detectar cuellos de botella y diseñamos una hoja de ruta tecnológica para digitalizar y automatizar tus operaciones.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros Section -->
+    <section id="nosotros" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-2xl blur opacity-30"></div>
+                        <div class="relative bg-card border border-slate-700 p-8 rounded-2xl">
+                            <i data-lucide="code-2" class="w-12 h-12 text-primary mb-6"></i>
+                            <h3 class="text-2xl font-bold text-white mb-4">Innovación desde Arrecifes</h3>
+                            <p class="text-slate-400 mb-6 leading-relaxed">
+                                En <strong class="text-slate-200">VazTech</strong> somos apasionados por la tecnología. Desde Arrecifes, Buenos Aires, ayudamos a empresas locales e internacionales a dar el salto digital.
+                            </p>
+                            <p class="text-slate-400 leading-relaxed">
+                                Entendemos que el tiempo es tu recurso más valioso. Por eso, no solo implementamos software; construimos ecosistemas tecnológicos silenciosos que trabajan para ti 24/7.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-white mb-6">Nuestra Filosofía</h2>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">Transparencia</h4>
+                                <p class="text-slate-400">Código limpio, propiedad sobre tus datos y sistemas sin ataduras a plataformas restrictivas.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">Escalabilidad</h4>
+                                <p class="text-slate-400">Desarrollos pensados para crecer contigo, soportando desde 100 hasta 100,000 interacciones mensuales.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">Cumplimiento Oficial</h4>
+                                <p class="text-slate-400">Trabajamos bajo los lineamientos estrictos de las APIs oficiales (Meta, Google, etc.) para garantizar la estabilidad de tus canales.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-24 bg-darker border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Info -->
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-6">Hablemos de tu proyecto</h2>
+                    <p class="text-slate-400 mb-8">
+                        ¿Listo para optimizar tus procesos? Contáctanos y agendemos una sesión estratégica gratuita de 30 minutos.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-card rounded-lg flex items-center justify-center border border-slate-700">
+                                <i data-lucide="mail" class="text-primary w-6 h-6"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-slate-500">Email</p>
+                                <a href="mailto:vaztechcontact@gmail.com" class="text-lg text-white hover:text-primary transition-colors">vaztechcontact@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-card rounded-lg flex items-center justify-center border border-slate-700">
+                                <i data-lucide="map-pin" class="text-primary w-6 h-6"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-slate-500">Ubicación</p>
+                                <p class="text-lg text-white">Arrecifes, Buenos Aires, Argentina</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <div class="bg-card p-8 rounded-2xl border border-slate-700 shadow-xl">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-400 mb-2">Nombre completo</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full bg-dark border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-400 mb-2">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full bg-dark border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-400 mb-2">¿Cómo podemos ayudarte?</label>
+                            <textarea id="message" name="message" rows="4" required
+                                class="w-full bg-dark border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-500 transition-colors flex justify-center items-center gap-2">
+                            <span>Enviar Mensaje</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cumplimiento Legal (Crítico para Meta/WhatsApp API) -->
+    <section id="privacidad" class="py-16 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <!-- Política de Privacidad -->
+            <div class="prose prose-invert prose-slate max-w-none">
+                <h2 class="text-2xl font-bold text-white border-b border-slate-800 pb-4 mb-6">Política de Privacidad</h2>
+                <p class="text-sm text-slate-400">Última actualización: 8 de Abril de 2026</p>
+                
+                <h3 class="text-lg font-semibold text-slate-200 mt-6">1. Información que recopilamos</h3>
+                <p class="text-slate-400 text-sm">En VazTech recopilamos información mínima y necesaria de forma transparente. A través de nuestro formulario de contacto, recogemos tu nombre, dirección de correo electrónico y detalles del mensaje, exclusivamente para responder a tu consulta sobre nuestros servicios de desarrollo y consultoría.</p>
+                
+                <h3 class="text-lg font-semibold text-slate-200 mt-4">2. Uso de infraestructura de terceros (Meta, APIs, etc.)</h3>
+                <p class="text-slate-400 text-sm">VazTech actúa como un integrador técnico. Cuando implementamos soluciones utilizando plataformas como el ecosistema de Meta o integraciones de terceros vía Webhooks, los datos transmitidos se rigen tanto por esta política como por las políticas de los respectivos proveedores (ej. <a href="https://www.whatsapp.com/legal/business-policy/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Políticas de Meta</a>). VazTech no almacena, monitorea ni retiene los datos de tus procesos, a menos que sea explícitamente requerido y configurado en tu propia infraestructura (ej. n8n alojado por el cliente).</p>
+                
+                <h3 class="text-lg font-semibold text-slate-200 mt-4">3. Compartición de datos</h3>
+                <p class="text-slate-400 text-sm font-medium text-primary/80">VazTech no vende, alquila ni comercializa tus datos personales a terceros bajo ninguna circunstancia.</p>
+                <p class="text-slate-400 text-sm">Los datos recopilados solo se comparten, si es estrictamente necesario, con los proveedores de infraestructura tecnológica que utilizamos para operar (como servicios de hosting y correo electrónico), los cuales cumplen con las normativas GDPR vigentes.</p>
+                
+                <h3 class="text-lg font-semibold text-slate-200 mt-4">4. Tus Derechos (GDPR / RGPD)</h3>
+                <p class="text-slate-400 text-sm">De acuerdo con el Reglamento General de Protección de Datos (RGPD) y las leyes locales aplicables, tienes el derecho de: (a) Acceder a tus datos; (b) Solicitar la rectificación de datos inexactos; (c) Solicitar la eliminación de tus datos ("derecho al olvido"); (d) Oponerte al tratamiento. Puedes ejercer estos derechos enviando un correo a <a href="mailto:vaztechcontact@gmail.com" class="text-primary hover:underline">vaztechcontact@gmail.com</a>.</p>
+            </div>
+
+            <!-- Términos de Servicio -->
+            <div id="terminos" class="prose prose-invert prose-slate max-w-none pt-8 border-t border-slate-800">
+                <h2 class="text-2xl font-bold text-white border-b border-slate-800 pb-4 mb-6">Términos de Servicio</h2>
+                
+                <h3 class="text-lg font-semibold text-slate-200 mt-6">1. Naturaleza del Servicio</h3>
+                <p class="text-slate-400 text-sm">VazTech es una consultora de software y agencia de automatización con sede en Arrecifes, Buenos Aires, Argentina. Ofrecemos servicios de desarrollo de flujos de trabajo en herramientas como n8n, y la integración de todo tipo de APIs oficiales (Meta, Google, CRMs) y arquitecturas basadas en Webhooks.</p>
+
+                <h3 class="text-lg font-semibold text-slate-200 mt-4">2. Responsabilidad y Servicios de Terceros</h3>
+                <p class="text-slate-400 text-sm">Nuestras soluciones dependen en gran medida de servicios de terceros (Meta, n8n, OpenAI, Google, etc.). VazTech no se hace responsable por cambios en las políticas, estructuras de precios, suspensiones de cuentas o caídas de servicio (downtime) de estas plataformas de terceros. El cliente es el titular final de sus cuentas integradas y debe asegurar el cumplimiento de las políticas de uso de cada proveedor.</p>
+
+                <h3 class="text-lg font-semibold text-slate-200 mt-4">3. Uso Aceptable</h3>
+                <p class="text-slate-400 text-sm">Las automatizaciones desarrolladas por VazTech no pueden ser utilizadas para el envío de SPAM, phishing, distribución de malware, violaciones de derechos de autor, o cualquier actividad ilegal bajo la jurisdicción de Argentina o la del cliente. La violación de este punto resultará en la terminación inmediata del soporte.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-8 border-t border-slate-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i data-lucide="cpu" class="text-slate-500 w-5 h-5"></i>
+                <span class="text-slate-400 font-semibold text-lg">Vaz<span class="text-primary">Tech</span></span>
+            </div>
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 VazTech. Todos los derechos reservados. Arrecifes, Argentina.
+            </p>
+            <div class="flex gap-4">
+                <a href="#privacidad" class="text-sm text-slate-500 hover:text-white transition-colors">Privacidad</a>
+                <a href="#terminos" class="text-sm text-slate-500 hover:text-white transition-colors">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Script para el menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer click en un enlace
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
